@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="sl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRIKI Design System</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 18px; }
+  main { max-width: 1100px; margin: 0 auto; padding: var(--space-8, 48px) var(--space-5); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  h1 { font-family: var(--font-display); text-transform: uppercase; font-size: 48px; margin: 0; }
+  h1 span { color: var(--accent); }
+  h2 { font-family: var(--font-display); text-transform: uppercase; font-size: 28px; margin: 56px 0 16px;
+        padding-top: 12px; border-top: var(--stroke-heavy) solid var(--accent); }
+  p.lead { color: var(--ink-muted); max-width: 70ch; }
+  button { font: 600 14px var(--font-sans); letter-spacing: .12em; text-transform: uppercase; background: none;
+           color: var(--ink); border: var(--stroke-thin) solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 14px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .sw { background: var(--surface-raised); border: var(--stroke-hair) solid var(--border); border-radius: var(--radius-md); padding: 10px; }
+  .sw span { display: block; height: 56px; border-radius: var(--radius-sm); border: var(--stroke-hair) solid var(--border); margin-bottom: 8px; }
+  .sw b { display: block; font-size: 16px; }
+  .sw code, .ty code { font: 12px var(--font-mono); color: var(--ink-faint); }
+  .ty { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: var(--stroke-hair) solid var(--border); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 16px; align-items: start; }
+  .card { background: var(--surface-raised); border: var(--stroke-hair) solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .card header { padding: 12px 16px 0; }
+  .card h3 { margin: 0; font-family: var(--font-display); text-transform: uppercase; font-size: 18px; }
+  .card p { margin: 4px 0 8px; color: var(--ink-muted); font-size: 15px; }
+  .card iframe { width: 100%; border: 0; display: block; }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide iframe { max-width: 960px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>FRIKI <span>Design System</span></h1>
+    <button onclick="toggleTheme()">Svetla / temna</button></div>
+  <p class="lead">Vizualni sistem študentske organizacije FRIKI (UL FRI) za objave na družbenih omrežjih in tiskana gradiva. Izdelan v Claude Design.
+  Pravila znamke so v <a style="color:var(--accent-text)" href="GUIDELINES.md">GUIDELINES.md</a>.</p>
+  <h2>Barve</h2>
+  <div class="grid"><div class="sw"><span style="background:var(--surface)"></span><b>surface</b><code>#1a1a1a / #faf6f3</code></div>
+<div class="sw"><span style="background:var(--surface-raised)"></span><b>surface-raised</b><code>#262626 / #ffffff</code></div>
+<div class="sw"><span style="background:var(--surface-sunken)"></span><b>surface-sunken</b><code>#101010 / #f5f5f5</code></div>
+<div class="sw"><span style="background:var(--ink)"></span><b>ink</b><code>#f5f5f5 / #1a1a1a</code></div>
+<div class="sw"><span style="background:var(--ink-muted)"></span><b>ink-muted</b><code>#b5b0ac / #57514c</code></div>
+<div class="sw"><span style="background:var(--ink-faint)"></span><b>ink-faint</b><code>#969089 / #6e6862</code></div>
+<div class="sw"><span style="background:var(--accent)"></span><b>accent</b><code>#e03127 / #e03127</code></div>
+<div class="sw"><span style="background:var(--accent-text)"></span><b>accent-text</b><code>#f0685f / #b52418</code></div>
+<div class="sw"><span style="background:var(--accent-strong)"></span><b>accent-strong</b><code>#b52418 / #b52418</code></div>
+<div class="sw"><span style="background:var(--on-accent)"></span><b>on-accent</b><code>#ffffff / #ffffff</code></div>
+<div class="sw"><span style="background:var(--border)"></span><b>border</b><code>#333030 / #e3ddd7</code></div>
+<div class="sw"><span style="background:var(--border-strong)"></span><b>border-strong</b><code>#767069 / #8f8880</code></div>
+<div class="sw"><span style="background:var(--focus)"></span><b>focus</b><code>#e03127 / #e03127</code></div>
+<div class="sw"><span style="background:var(--success)"></span><b>success</b><code>#35c2b1 / #0d6e66</code></div>
+<div class="sw"><span style="background:var(--warning)"></span><b>warning</b><code>#e8a33d / #8a5a08</code></div>
+<div class="sw"><span style="background:var(--danger)"></span><b>danger</b><code>#f0685f / #b52418</code></div>
+<div class="sw"><span style="background:var(--screen)"></span><b>screen</b><code>#f5f5f5 / #f5f5f5</code></div></div>
+  <h2>Tipografija</h2>
+  <div class="ty"><code>marker-xl</code><div class="t-marker-xl">BRUCŠURA</div></div>
+<div class="ty"><code>marker-lg</code><div class="t-marker-lg">FRI SURVIVAL GUIDE</div></div>
+<div class="ty"><code>marker-md</code><div class="t-marker-md">kar rabiš, da se ne izgubiš</div></div>
+<div class="ty"><code>display-xl</code><div class="t-display-xl">ŠTUDENTI ZA ŠTUDENTE</div></div>
+<div class="ty"><code>display-lg</code><div class="t-display-lg">KDO SMO?</div></div>
+<div class="ty"><code>display-md</code><div class="t-display-md">KONTAKTIRAJ NAS</div></div>
+<div class="ty"><code>display-sm</code><div class="t-display-sm">DOGODKI</div></div>
+<div class="ty"><code>body-lg</code><div class="t-body-lg">Živjo, bruc! Če si se znašel na FRI-ju, upamo, da ne misliš, da te v študentskih letih čakajo samo predavanja.</div></div>
+<div class="ty"><code>body</code><div class="t-body">Friki smo študenti za študente. Organiziramo dogodke, druženja, zabave in aktivnosti.</div></div>
+<div class="ty"><code>body-sm</code><div class="t-body-sm">Preveri naš Instagram profil za vse dogodke.</div></div>
+<div class="ty"><code>label</code><div class="t-label">DOGODKI · DRUŽENJA · PODPORA</div></div>
+<div class="ty"><code>caption</code><div class="t-caption">Vse, kar rabiš, da se ne izgubiš na FRIju.</div></div>
+<div class="ty"><code>face</code><div class="t-face">&gt;_&lt;</div></div>
+<div class="ty"><code>code</code><div class="t-code">npm run dev</div></div>
+<div class="ty"><code>code-sm</code><div class="t-code-sm">ah68213@student.uni-lj.si</div></div>
+  <h2>Komponente</h2>
+  <div class="cards"><article class="card wide">
+  <header><h3>Cover</h3><p>Naslovna pasica, 960 × 320</p></header>
+  <iframe title="Cover" style="height:340px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard height=320 --&gt;
+&lt;style&gt;
+  .cv { position: relative; width: 960px; height: 320px; overflow: hidden; }
+  .cv svg { position: absolute; inset: 0; display: block; }
+  .cv__name {
+    position: absolute; left: 64px; bottom: 76px; margin: 0;
+    max-width: 440px;
+    font-family: var(--font-display); font-size: 120px; line-height: .9;
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .cv__tag {
+    position: absolute; left: 64px; bottom: 44px; margin: 0;
+    max-width: 440px;
+    font-family: var(--font-sans); font-size: 14px; line-height: 1.3;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .slab { fill: var(--accent); rx: var(--radius-md); }
+  .slab-ink { fill: var(--ink); rx: var(--radius-md); }
+  .slab-deep { fill: var(--accent-strong); rx: var(--radius-md); }
+  .slab-tint { fill: var(--accent-text); rx: var(--radius-md); }
+  .slab-grey { fill: var(--border-strong); rx: var(--radius-md); }
+  .frame-screen { fill: none; stroke: var(--screen); stroke-width: var(--stroke-frame); rx: var(--radius-xs); }
+  .frame-accent { fill: none; stroke: var(--accent); stroke-width: var(--stroke-frame); rx: var(--radius-xs); }
+  .frame-lit { fill: var(--screen); stroke: var(--screen); stroke-width: var(--stroke-frame); rx: var(--radius-xs); }
+&lt;/style&gt;
+&lt;div class=&quot;cv&quot;&gt;
+  &lt;!--
+    blocks: accent 320x240 · ink 144x108 · accent-strong 144x108 · accent-text 144x72 · border-strong 320x64; gutters space-4, corners radius-md
+    arrangement: one tall red slab with three stacked satellites, all flush to the top, right and bottom edges — the brand composes in framed rectangles, so the blocks are the frames
+    pattern: the literal motif — the mark is a 4:3 terminal frame, so the units are 4:3 frames at space-8 x space-7 with the mark&#x27;s own 7% stroke and 2.5% corner, one merged two-wide into the horizontal lockup&#x27;s ratio and one lit, the way the logo set runs mark / lockup / lit screen
+    scales: sizes and pitch from space-4/7/8 and their multiples, corners radius-md and radius-xs, lines stroke-frame
+  --&gt;
+  &lt;svg viewBox=&quot;0 0 960 320&quot; width=&quot;960&quot; height=&quot;320&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect class=&quot;slab&quot;      x=&quot;480&quot; y=&quot;0&quot;   width=&quot;320&quot; height=&quot;240&quot; /&gt;
+    &lt;rect class=&quot;slab-ink&quot;  x=&quot;816&quot; y=&quot;0&quot;   width=&quot;144&quot; height=&quot;108&quot; /&gt;
+    &lt;rect class=&quot;slab-deep&quot; x=&quot;816&quot; y=&quot;124&quot; width=&quot;144&quot; height=&quot;108&quot; /&gt;
+    &lt;rect class=&quot;slab-tint&quot; x=&quot;816&quot; y=&quot;248&quot; width=&quot;144&quot; height=&quot;72&quot; /&gt;
+    &lt;rect class=&quot;slab-grey&quot; x=&quot;480&quot; y=&quot;256&quot; width=&quot;320&quot; height=&quot;64&quot; /&gt;
+
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;528&quot; y=&quot;32&quot;  width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;608&quot; y=&quot;32&quot;  width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;688&quot; y=&quot;32&quot;  width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;528&quot; y=&quot;96&quot;  width=&quot;144&quot; height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;688&quot; y=&quot;96&quot;  width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;528&quot; y=&quot;160&quot; width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-lit&quot;    x=&quot;608&quot; y=&quot;160&quot; width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;688&quot; y=&quot;160&quot; width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+
+    &lt;rect class=&quot;frame-accent&quot; x=&quot;856&quot; y=&quot;30&quot;  width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+    &lt;rect class=&quot;frame-screen&quot; x=&quot;856&quot; y=&quot;154&quot; width=&quot;64&quot;  height=&quot;48&quot; /&gt;
+  &lt;/svg&gt;
+  &lt;p class=&quot;cv__name&quot;&gt;FRIKI&lt;/p&gt;
+  &lt;p class=&quot;cv__tag&quot;&gt;Študenti za študente&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>Button</h3><p>Primary, outline and ghost in three sizes</p></header>
+  <iframe title="Button" style="height:230px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Actions&quot; height=210 subtitle=&quot;Primary, outline and ghost in three sizes&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .cap { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); width: 72px; flex: none; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(React.Fragment, null,
+      h(&#x27;div&#x27;, { className: &#x27;row&#x27; },
+        h(&#x27;span&#x27;, { className: &#x27;cap&#x27; }, &#x27;Variants&#x27;),
+        h(F.Button, { variant: &#x27;primary&#x27; }, &#x27;Pridruži se&#x27;),
+        h(F.Button, { variant: &#x27;outline&#x27; }, &#x27;Vsi dogodki&#x27;),
+        h(F.Button, { variant: &#x27;ghost&#x27; }, &#x27;Več o nas&#x27;)),
+      h(&#x27;div&#x27;, { className: &#x27;row&#x27; },
+        h(&#x27;span&#x27;, { className: &#x27;cap&#x27; }, &#x27;Sizes&#x27;),
+        h(F.Button, { size: &#x27;sm&#x27; }, &#x27;Small&#x27;),
+        h(F.Button, { size: &#x27;md&#x27; }, &#x27;Medium&#x27;),
+        h(F.Button, { size: &#x27;lg&#x27; }, &#x27;Large&#x27;)),
+      h(&#x27;div&#x27;, { className: &#x27;row&#x27; },
+        h(&#x27;span&#x27;, { className: &#x27;cap&#x27; }, &#x27;States&#x27;),
+        h(F.Button, { href: &#x27;#&#x27;, variant: &#x27;outline&#x27; }, &#x27;Kot povezava&#x27;),
+        h(F.Button, { disabled: true }, &#x27;Onemogočen&#x27;)));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>Callout</h3><p>Red emphasis, and three status tones that each carry a word</p></header>
+  <iframe title="Callout" style="height:440px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Content&quot; height=420 subtitle=&quot;Red emphasis, and three status tones that each carry a word&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(&#x27;div&#x27;, { className: &#x27;stack&#x27; },
+      h(F.Callout, { tone: &#x27;accent&#x27;, title: &#x27;Naš cilj&#x27; },
+        &#x27;Ustvarjati študentsko življenje, ki se ga boš poleg izpitov in kolokvijev tudi dejansko spomnil.&#x27;),
+      h(F.Callout, { tone: &#x27;success&#x27; }, &#x27;Prijava je oddana. Potrditev pride na tvoj študentski e-naslov.&#x27;),
+      h(F.Callout, { tone: &#x27;warning&#x27; }, &#x27;Prijave se zaprejo v petek ob 23.59.&#x27;),
+      h(F.Callout, { tone: &#x27;danger&#x27; }, &#x27;E-naslov ni veljaven. Uporabi svojega študentskega.&#x27;));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>Card</h3><p>Flat, bordered, no shadow</p></header>
+  <iframe title="Card" style="height:350px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Layout&quot; height=330 subtitle=&quot;Flat, bordered, no shadow&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .ph { display: block; width: 100%; height: 96px; background: var(--surface-sunken); }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(&#x27;div&#x27;, { className: &#x27;grid&#x27; },
+      h(F.Card, { eyebrow: &#x27;Dogodek&#x27;, title: &#x27;Brucovanje 2026&#x27; },
+        &#x27;Prvi večer, ko spoznaš vse, s katerimi boš preživel naslednjih nekaj let.&#x27;),
+      h(F.Card, { href: &#x27;#&#x27;, eyebrow: &#x27;Podpora&#x27;, title: &#x27;Tutorstvo&#x27; },
+        &#x27;Starejši študenti, ki so isti izpit že opravili. Cela kartica je povezava.&#x27;),
+      h(F.Card, {
+        eyebrow: &#x27;Gradivo&#x27;,
+        title: &#x27;Brucšura&#x27;,
+        media: h(&#x27;span&#x27;, { className: &#x27;ph&#x27;, &#x27;aria-hidden&#x27;: &#x27;true&#x27; })
+      }, &#x27;Kartica z medijem na vrhu.&#x27;));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>ContactRow</h3><p>Red framed glyph, channel label, value</p></header>
+  <iframe title="ContactRow" style="height:250px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Content&quot; height=230 subtitle=&quot;Red framed glyph, channel label, value&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .stack { display: flex; flex-direction: column; gap: 6px; max-width: 420px; }
+  .rule { height: 0; border-top: var(--stroke-hair) solid var(--border); margin: 8px 0; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(&#x27;div&#x27;, { className: &#x27;stack&#x27; },
+      h(F.ContactRow, { icon: &#x27;@&#x27;, label: &#x27;Instagram&#x27;, href: &#x27;#&#x27; }, &#x27;sofri_friki&#x27;),
+      h(&#x27;div&#x27;, { className: &#x27;rule&#x27; }),
+      h(F.ContactRow, { icon: &#x27;&lt;&gt;&#x27;, label: &#x27;Email&#x27;, href: &#x27;#&#x27; }, &#x27;info@friki.si&#x27;),
+      h(&#x27;div&#x27;, { className: &#x27;rule&#x27; }),
+      h(F.ContactRow, { icon: &#x27;&gt;_&#x27;, label: &#x27;Spletna stran&#x27;, href: &#x27;#&#x27; }, &#x27;friki.si&#x27;));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>Logo</h3><p>Four lockups, three tones — pick the tone by the ground</p></header>
+  <iframe title="Logo" style="height:280px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Brand&quot; height=260 subtitle=&quot;Four lockups, three tones — pick the tone by the ground&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 20px; background: var(--surface); font-family: var(--font-sans); }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .cell { display: flex; flex-direction: column; gap: 10px; }
+  .cap { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .grounds { display: flex; gap: 0; margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .g { flex: 1; padding: 18px; display: flex; align-items: center; justify-content: center; }
+  .g--dark { background: #1a1a1a; }
+  .g--light { background: #faf6f3; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Cell(p) {
+    return h(&#x27;div&#x27;, { className: &#x27;cell&#x27; },
+      h(F.Logo, { variant: p.v, tone: p.t, height: p.hgt }),
+      h(&#x27;span&#x27;, { className: &#x27;cap&#x27; }, p.v + &#x27; · &#x27; + p.t));
+  }
+  function Demo() {
+    return h(React.Fragment, null,
+      h(&#x27;div&#x27;, { className: &#x27;grid&#x27; },
+        h(Cell, { v: &#x27;mark&#x27;, t: &#x27;red&#x27;, hgt: 56 }),
+        h(Cell, { v: &#x27;lockup-horizontal&#x27;, t: &#x27;red&#x27;, hgt: 40 }),
+        h(Cell, { v: &#x27;lockup-stacked&#x27;, t: &#x27;light&#x27;, hgt: 68 }),
+        h(Cell, { v: &#x27;wordmark&#x27;, t: &#x27;light&#x27;, hgt: 28 })),
+      h(&#x27;div&#x27;, { className: &#x27;grounds&#x27; },
+        h(&#x27;div&#x27;, { className: &#x27;g g--dark&#x27; }, h(F.Logo, { variant: &#x27;lockup-horizontal&#x27;, tone: &#x27;red&#x27;, height: 34 })),
+        h(&#x27;div&#x27;, { className: &#x27;g g--dark&#x27; }, h(F.Logo, { variant: &#x27;lockup-horizontal&#x27;, tone: &#x27;light&#x27;, height: 34 })),
+        h(&#x27;div&#x27;, { className: &#x27;g g--light&#x27; }, h(F.Logo, { variant: &#x27;lockup-horizontal&#x27;, tone: &#x27;ink&#x27;, height: 34 }))));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>Screen</h3><p>The mark&#x27;s frame as a container for content</p></header>
+  <iframe title="Screen" style="height:300px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Brand&quot; height=280 subtitle=&quot;The mark&#x27;s frame as a container for content&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .row &gt; * { flex: 1 1 260px; }
+  p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
+  code { font-family: var(--font-mono); font-size: 13px; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(&#x27;div&#x27;, { className: &#x27;row&#x27; },
+      h(F.Screen, { tone: &#x27;accent&#x27;, face: true },
+        h(&#x27;p&#x27;, null, &#x27;Vse, kar rabiš, da se ne izgubiš na FRIju.&#x27;),
+        h(&#x27;p&#x27;, null, h(&#x27;code&#x27;, null, &#x27;friki.si/brucsura&#x27;))),
+      h(F.Screen, { tone: &#x27;ink&#x27; },
+        h(&#x27;p&#x27;, null, &#x27;Brez obraza — samo okvir, kadar je vsebina glavna.&#x27;),
+        h(&#x27;p&#x27;, null, h(&#x27;code&#x27;, null, &#x27;npm run dev&#x27;))));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>SectionHeading</h3><p>Eyebrow, display title, optional marker line</p></header>
+  <iframe title="SectionHeading" style="height:280px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Layout&quot; height=260 subtitle=&quot;Eyebrow, display title, optional marker line&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(&#x27;div&#x27;, { className: &#x27;split&#x27; },
+      h(F.SectionHeading, { eyebrow: &#x27;Študenti za študente&#x27; }, &#x27;Kdo smo?&#x27;),
+      h(F.SectionHeading, {
+        eyebrow: &#x27;Brucšura&#x27;,
+        marker: &#x27;vse, kar rabiš, da se ne izgubiš&#x27;
+      }, &#x27;FRI Survival Guide&#x27;));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article><article class="card">
+  <header><h3>Tag</h3><p>The brochure&#x27;s checklist voice</p></header>
+  <iframe title="Tag" style="height:150px" srcdoc="&lt;!DOCTYPE html&gt;&lt;html data-theme=&quot;dark&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;script src=&quot;vendor/react.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;vendor/react-dom.production.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;components/bundle.js&quot;&gt;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- @dsCard group=&quot;Actions&quot; height=130 subtitle=&quot;The brochure&#x27;s checklist voice&quot; --&gt;
+&lt;style&gt;
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+&lt;/style&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    var words = [&#x27;Dogodki&#x27;, &#x27;Druženja&#x27;, &#x27;Podpora&#x27;, &#x27;Skupnost&#x27;];
+    return h(React.Fragment, null,
+      h(&#x27;div&#x27;, { className: &#x27;row&#x27; }, words.map(function (w) {
+        return h(F.Tag, { key: w }, w);
+      })),
+      h(&#x27;div&#x27;, { className: &#x27;row&#x27; },
+        h(F.Tag, { tone: &#x27;accent&#x27; }, &#x27;Novo&#x27;),
+        h(F.Tag, { tone: &#x27;accent&#x27; }, &#x27;Brucovanje&#x27;),
+        h(F.Tag, null, &#x27;In še več&#x27;)));
+  }
+  ReactDOM.createRoot(document.getElementById(&#x27;root&#x27;)).render(h(Demo));
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+</article></div>
+</main>
+<script>
+function fit(f) { try { f.style.height = (f.contentDocument.documentElement.scrollHeight) + 'px'; } catch (e) {} }
+document.querySelectorAll('iframe').forEach(function (f) {
+  f.addEventListener('load', function () { fit(f); setTimeout(function () { fit(f); }, 400); });
+});
+function toggleTheme() {
+  var root = document.documentElement;
+  var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  document.querySelectorAll('iframe').forEach(function (f) {
+    try { f.contentDocument.documentElement.setAttribute('data-theme', next); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
