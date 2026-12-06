@@ -1,0 +1,33 @@
+<!-- @dsCard group="Brand" height=260 subtitle="Four lockups, three tones — pick the tone by the ground" -->
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface); font-family: var(--font-sans); }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .cell { display: flex; flex-direction: column; gap: 10px; }
+  .cap { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .grounds { display: flex; gap: 0; margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .g { flex: 1; padding: 18px; display: flex; align-items: center; justify-content: center; }
+  .g--dark { background: #1a1a1a; }
+  .g--light { background: #faf6f3; }
+</style>
+<div id="root"></div>
+<script>
+  var F = window.FRIKI, h = React.createElement;
+  function Cell(p) {
+    return h('div', { className: 'cell' },
+      h(F.Logo, { variant: p.v, tone: p.t, height: p.hgt }),
+      h('span', { className: 'cap' }, p.v + ' · ' + p.t));
+  }
+  function Demo() {
+    return h(React.Fragment, null,
+      h('div', { className: 'grid' },
+        h(Cell, { v: 'mark', t: 'red', hgt: 56 }),
+        h(Cell, { v: 'lockup-horizontal', t: 'red', hgt: 40 }),
+        h(Cell, { v: 'lockup-stacked', t: 'light', hgt: 68 }),
+        h(Cell, { v: 'wordmark', t: 'light', hgt: 28 })),
+      h('div', { className: 'grounds' },
+        h('div', { className: 'g g--dark' }, h(F.Logo, { variant: 'lockup-horizontal', tone: 'red', height: 34 })),
+        h('div', { className: 'g g--dark' }, h(F.Logo, { variant: 'lockup-horizontal', tone: 'light', height: 34 })),
+        h('div', { className: 'g g--light' }, h(F.Logo, { variant: 'lockup-horizontal', tone: 'ink', height: 34 }))));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Content" height=230 subtitle="Red framed glyph, channel label, value" -->
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .stack { display: flex; flex-direction: column; gap: 6px; max-width: 420px; }
+  .rule { height: 0; border-top: var(--stroke-hair) solid var(--border); margin: 8px 0; }
+</style>
+<div id="root"></div>
+<script>
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h('div', { className: 'stack' },
+      h(F.ContactRow, { icon: '@', label: 'Instagram', href: '#' }, 'sofri_friki'),
+      h('div', { className: 'rule' }),
+      h(F.ContactRow, { icon: '<>', label: 'Email', href: '#' }, 'info@friki.si'),
+      h('div', { className: 'rule' }),
+      h(F.ContactRow, { icon: '>_', label: 'Spletna stran', href: '#' }, 'friki.si'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

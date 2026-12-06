@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" height=280 subtitle="The mark's frame as a container for content" -->
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 260px; }
+  p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
+  code { font-family: var(--font-mono); font-size: 13px; }
+</style>
+<div id="root"></div>
+<script>
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h('div', { className: 'row' },
+      h(F.Screen, { tone: 'accent', face: true },
+        h('p', null, 'Vse, kar rabiš, da se ne izgubiš na FRIju.'),
+        h('p', null, h('code', null, 'friki.si/brucsura'))),
+      h(F.Screen, { tone: 'ink' },
+        h('p', null, 'Brez obraza — samo okvir, kadar je vsebina glavna.'),
+        h('p', null, h('code', null, 'npm run dev'))));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

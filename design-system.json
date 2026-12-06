@@ -1,0 +1,196 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-09-18T06:39:08Z"
+  },
+  "title": "FRIKI",
+  "namespace": "FRIKI",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "sections": {},
+  "groups": [
+    "Logos",
+    "Faculty",
+    "Applications"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "m",
+      "order": [
+        "friki-mark-red.png",
+        "friki-mark-ink.png",
+        "friki-mark-light.png",
+        "friki-mark-accent.png",
+        "friki-lockup-horizontal-red.png",
+        "friki-lockup-horizontal-ink.png",
+        "friki-lockup-horizontal-light.png",
+        "friki-lockup-stacked-red.png",
+        "friki-lockup-stacked-ink.png",
+        "friki-lockup-stacked-light.png",
+        "friki-wordmark-red.png",
+        "friki-wordmark-ink.png",
+        "friki-wordmark-light.png"
+      ],
+      "files": {
+        "friki-mark-red.png": {
+          "name": "friki-mark-red.png",
+          "blob": "ffaf71a02e922ace5bff8217dfdbf34b",
+          "size": 2987,
+          "type": "image/png"
+        },
+        "friki-mark-ink.png": {
+          "name": "friki-mark-ink.png",
+          "blob": "9abb0dcfe184a255be13b5380ad46499",
+          "size": 2923,
+          "type": "image/png"
+        },
+        "friki-mark-light.png": {
+          "name": "friki-mark-light.png",
+          "blob": "66285ee448f3d7a12662d9e29e8e10b8",
+          "size": 2963,
+          "type": "image/png"
+        },
+        "friki-lockup-horizontal-red.png": {
+          "name": "friki-lockup-horizontal-red.png",
+          "blob": "ee3007611bd4f90c8b873b5854420a98",
+          "size": 4439,
+          "type": "image/png"
+        },
+        "friki-lockup-horizontal-ink.png": {
+          "name": "friki-lockup-horizontal-ink.png",
+          "blob": "9cf99dff70a3e406fb779cf417ba6bf2",
+          "size": 4249,
+          "type": "image/png"
+        },
+        "friki-lockup-horizontal-light.png": {
+          "name": "friki-lockup-horizontal-light.png",
+          "blob": "da91dba1dcdf2c5c305960f3bec79277",
+          "size": 4302,
+          "type": "image/png"
+        },
+        "friki-lockup-stacked-red.png": {
+          "name": "friki-lockup-stacked-red.png",
+          "blob": "f387160e0fd3181c0235575f92f5235c",
+          "size": 4970,
+          "type": "image/png"
+        },
+        "friki-lockup-stacked-ink.png": {
+          "name": "friki-lockup-stacked-ink.png",
+          "blob": "04d22ddbde180347673fde9053865386",
+          "size": 4801,
+          "type": "image/png"
+        },
+        "friki-lockup-stacked-light.png": {
+          "name": "friki-lockup-stacked-light.png",
+          "blob": "40474927b97862f95d38dcaf07b851eb",
+          "size": 4737,
+          "type": "image/png"
+        },
+        "friki-wordmark-red.png": {
+          "name": "friki-wordmark-red.png",
+          "blob": "7587c9a905b95ceacab3ebae9f7e315d",
+          "size": 2710,
+          "type": "image/png"
+        },
+        "friki-wordmark-ink.png": {
+          "name": "friki-wordmark-ink.png",
+          "blob": "3d8b73cf50ce841ea0543ca164b03d12",
+          "size": 2586,
+          "type": "image/png"
+        },
+        "friki-wordmark-light.png": {
+          "name": "friki-wordmark-light.png",
+          "blob": "831a27ce6f82c64e9e8fa1703aff9bd9",
+          "size": 2585,
+          "type": "image/png"
+        },
+        "friki-mark-accent.png": {
+          "name": "friki-mark-accent.png",
+          "blob": "a12c1a5b331d1dac291e377fb97d80f3",
+          "size": 2692,
+          "type": "image/png"
+        }
+      }
+    },
+    "Applications": {
+      "name": "Applications",
+      "tile": "l",
+      "order": [
+        "brucsura-outer-spread.png",
+        "fri-survival-guide-spread.png"
+      ],
+      "files": {
+        "brucsura-outer-spread.png": {
+          "name": "brucsura-outer-spread.png",
+          "blob": "c68f33bf37fe2ad5034994e86294fd1e",
+          "size": 614301,
+          "type": "image/png"
+        },
+        "fri-survival-guide-spread.png": {
+          "name": "fri-survival-guide-spread.png",
+          "blob": "916e6999b607de64e80cc49b6399ff0b",
+          "size": 535651,
+          "type": "image/png"
+        }
+      }
+    },
+    "Faculty": {
+      "name": "Faculty",
+      "tile": "m",
+      "order": [
+        "ul-fri-lockup-color.png",
+        "ul-fri-lockup-grey.png",
+        "ul-fri-lockup-ink.png",
+        "ul-fri-lockup-white.png"
+      ],
+      "files": {
+        "ul-fri-lockup-color.png": {
+          "name": "ul-fri-lockup-color.png",
+          "blob": "4c25b17bf45768cbf4d6178b81395b8c",
+          "size": 30224,
+          "type": "image/png"
+        },
+        "ul-fri-lockup-grey.png": {
+          "name": "ul-fri-lockup-grey.png",
+          "blob": "b210058a441c9246889f8b5636d2b396",
+          "size": 29684,
+          "type": "image/png"
+        },
+        "ul-fri-lockup-ink.png": {
+          "name": "ul-fri-lockup-ink.png",
+          "blob": "1272ef23ed1b9b8d3207e47262f74c91",
+          "size": 28504,
+          "type": "image/png"
+        },
+        "ul-fri-lockup-white.png": {
+          "name": "ul-fri-lockup-white.png",
+          "blob": "a4d350208fe1ce4c8c774c1266b8049d",
+          "size": 26801,
+          "type": "image/png"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Amadej",
+    "at": "2026-11-08T20:50:59Z",
+    "via": "Cowork",
+    "note": "Dodan razdelek Objave na družbenih omrežjih — tipologija objav in stalne komponente."
+  }
+}

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Layout" height=260 subtitle="Eyebrow, display title, optional marker line" -->
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+</style>
+<div id="root"></div>
+<script>
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h('div', { className: 'split' },
+      h(F.SectionHeading, { eyebrow: 'Študenti za študente' }, 'Kdo smo?'),
+      h(F.SectionHeading, {
+        eyebrow: 'Brucšura',
+        marker: 'vse, kar rabiš, da se ne izgubiš'
+      }, 'FRI Survival Guide'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

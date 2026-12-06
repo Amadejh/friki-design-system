@@ -1,0 +1,23 @@
+<!-- @dsCard group="Layout" height=330 subtitle="Flat, bordered, no shadow" -->
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .ph { display: block; width: 100%; height: 96px; background: var(--surface-sunken); }
+</style>
+<div id="root"></div>
+<script>
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h('div', { className: 'grid' },
+      h(F.Card, { eyebrow: 'Dogodek', title: 'Brucovanje 2026' },
+        'Prvi večer, ko spoznaš vse, s katerimi boš preživel naslednjih nekaj let.'),
+      h(F.Card, { href: '#', eyebrow: 'Podpora', title: 'Tutorstvo' },
+        'Starejši študenti, ki so isti izpit že opravili. Cela kartica je povezava.'),
+      h(F.Card, {
+        eyebrow: 'Gradivo',
+        title: 'Brucšura',
+        media: h('span', { className: 'ph', 'aria-hidden': 'true' })
+      }, 'Kartica z medijem na vrhu.'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

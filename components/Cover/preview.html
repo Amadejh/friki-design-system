@@ -1,0 +1,54 @@
+<!-- @dsCard height=320 -->
+<style>
+  .cv { position: relative; width: 960px; height: 320px; overflow: hidden; }
+  .cv svg { position: absolute; inset: 0; display: block; }
+  .cv__name {
+    position: absolute; left: 64px; bottom: 76px; margin: 0;
+    max-width: 440px;
+    font-family: var(--font-display); font-size: 120px; line-height: .9;
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .cv__tag {
+    position: absolute; left: 64px; bottom: 44px; margin: 0;
+    max-width: 440px;
+    font-family: var(--font-sans); font-size: 14px; line-height: 1.3;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .slab { fill: var(--accent); rx: var(--radius-md); }
+  .slab-ink { fill: var(--ink); rx: var(--radius-md); }
+  .slab-deep { fill: var(--accent-strong); rx: var(--radius-md); }
+  .slab-tint { fill: var(--accent-text); rx: var(--radius-md); }
+  .slab-grey { fill: var(--border-strong); rx: var(--radius-md); }
+  .frame-screen { fill: none; stroke: var(--screen); stroke-width: var(--stroke-frame); rx: var(--radius-xs); }
+  .frame-accent { fill: none; stroke: var(--accent); stroke-width: var(--stroke-frame); rx: var(--radius-xs); }
+  .frame-lit { fill: var(--screen); stroke: var(--screen); stroke-width: var(--stroke-frame); rx: var(--radius-xs); }
+</style>
+<div class="cv">
+  <!--
+    blocks: accent 320x240 · ink 144x108 · accent-strong 144x108 · accent-text 144x72 · border-strong 320x64; gutters space-4, corners radius-md
+    arrangement: one tall red slab with three stacked satellites, all flush to the top, right and bottom edges — the brand composes in framed rectangles, so the blocks are the frames
+    pattern: the literal motif — the mark is a 4:3 terminal frame, so the units are 4:3 frames at space-8 x space-7 with the mark's own 7% stroke and 2.5% corner, one merged two-wide into the horizontal lockup's ratio and one lit, the way the logo set runs mark / lockup / lit screen
+    scales: sizes and pitch from space-4/7/8 and their multiples, corners radius-md and radius-xs, lines stroke-frame
+  -->
+  <svg viewBox="0 0 960 320" width="960" height="320" aria-hidden="true">
+    <rect class="slab"      x="480" y="0"   width="320" height="240" />
+    <rect class="slab-ink"  x="816" y="0"   width="144" height="108" />
+    <rect class="slab-deep" x="816" y="124" width="144" height="108" />
+    <rect class="slab-tint" x="816" y="248" width="144" height="72" />
+    <rect class="slab-grey" x="480" y="256" width="320" height="64" />
+
+    <rect class="frame-screen" x="528" y="32"  width="64"  height="48" />
+    <rect class="frame-screen" x="608" y="32"  width="64"  height="48" />
+    <rect class="frame-screen" x="688" y="32"  width="64"  height="48" />
+    <rect class="frame-screen" x="528" y="96"  width="144" height="48" />
+    <rect class="frame-screen" x="688" y="96"  width="64"  height="48" />
+    <rect class="frame-screen" x="528" y="160" width="64"  height="48" />
+    <rect class="frame-lit"    x="608" y="160" width="64"  height="48" />
+    <rect class="frame-screen" x="688" y="160" width="64"  height="48" />
+
+    <rect class="frame-accent" x="856" y="30"  width="64"  height="48" />
+    <rect class="frame-screen" x="856" y="154" width="64"  height="48" />
+  </svg>
+  <p class="cv__name">FRIKI</p>
+  <p class="cv__tag">Študenti za študente</p>
+</div>

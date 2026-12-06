@@ -1,0 +1,28 @@
+<!-- @dsCard group="Actions" height=210 subtitle="Primary, outline and ghost in three sizes" -->
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .cap { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); width: 72px; flex: none; }
+</style>
+<div id="root"></div>
+<script>
+  var F = window.FRIKI, h = React.createElement;
+  function Demo() {
+    return h(React.Fragment, null,
+      h('div', { className: 'row' },
+        h('span', { className: 'cap' }, 'Variants'),
+        h(F.Button, { variant: 'primary' }, 'Pridruži se'),
+        h(F.Button, { variant: 'outline' }, 'Vsi dogodki'),
+        h(F.Button, { variant: 'ghost' }, 'Več o nas')),
+      h('div', { className: 'row' },
+        h('span', { className: 'cap' }, 'Sizes'),
+        h(F.Button, { size: 'sm' }, 'Small'),
+        h(F.Button, { size: 'md' }, 'Medium'),
+        h(F.Button, { size: 'lg' }, 'Large')),
+      h('div', { className: 'row' },
+        h('span', { className: 'cap' }, 'States'),
+        h(F.Button, { href: '#', variant: 'outline' }, 'Kot povezava'),
+        h(F.Button, { disabled: true }, 'Onemogočen')));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

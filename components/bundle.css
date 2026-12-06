@@ -1,0 +1,159 @@
+/* FRIKI component styles. Loaded after tokens.css; every value is a token. */
+
+.fr-logo { display: block; object-fit: contain; }
+
+/* ------------------------------------------------------------- Button */
+.fr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--stroke-thin) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fr-btn:focus-visible { outline: var(--stroke-thin) solid var(--focus); outline-offset: 2px; }
+.fr-btn--sm { padding: var(--space-2) var(--space-3); font-size: 12px; line-height: 1.2; }
+.fr-btn--md { padding: var(--space-3) var(--space-5); font-size: 13px; line-height: 1.2; }
+.fr-btn--lg { padding: var(--space-4) var(--space-6); font-size: 15px; line-height: 1.2; }
+.fr-btn--block { display: flex; width: 100%; }
+
+.fr-btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.fr-btn--primary:hover:not([disabled]):not([aria-disabled='true']) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+.fr-btn--primary:focus-visible { outline-color: var(--on-accent); }
+
+.fr-btn--outline { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+.fr-btn--outline:hover:not([disabled]):not([aria-disabled='true']) {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.fr-btn--ghost { background: transparent; color: var(--accent-text); border-color: transparent; }
+.fr-btn--ghost:hover:not([disabled]):not([aria-disabled='true']) { background: var(--surface-raised); }
+
+.fr-btn[disabled], .fr-btn[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+
+/* ------------------------------------------------------------- Screen */
+.fr-screen {
+  border-style: solid;
+  border-width: var(--stroke-heavy);
+  border-radius: var(--radius-md);
+  background: var(--screen);
+  padding: var(--stroke-frame);
+}
+.fr-screen--accent { border-color: var(--accent); }
+.fr-screen--ink { border-color: var(--ink); }
+.fr-screen__inner {
+  padding: var(--space-5);
+  color: #1a1a1a;
+  font-family: var(--font-sans);
+}
+.fr-screen__face {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  margin: 0 0 var(--space-3);
+}
+.fr-screen--accent .fr-screen__face { color: var(--accent); }
+.fr-screen--ink .fr-screen__face { color: #1a1a1a; }
+
+/* --------------------------------------------------------------- Card */
+.fr-card {
+  display: block;
+  background: var(--surface-raised);
+  border: var(--stroke-hair) solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+.fr-card--link { transition: border-color 120ms ease; }
+.fr-card--link:hover { border-color: var(--accent); }
+.fr-card--link:focus-visible { outline: var(--stroke-thin) solid var(--focus); outline-offset: 2px; }
+.fr-card__media { display: block; background: var(--surface-sunken); }
+.fr-card__media > img { display: block; width: 100%; height: auto; }
+.fr-card__body { padding: var(--space-5); }
+.fr-card__eyebrow { margin: 0 0 var(--space-2); color: var(--accent-text); }
+.fr-card__title { margin: 0 0 var(--space-3); color: var(--ink); text-transform: uppercase; }
+.fr-card__text { margin: 0; color: var(--ink-muted); }
+
+/* ----------------------------------------------------- SectionHeading */
+.fr-heading { margin: 0 0 var(--space-6); }
+.fr-heading--center { text-align: center; }
+.fr-heading__eyebrow { margin: 0 0 var(--space-2); color: var(--accent-text); }
+.fr-heading__title { margin: 0; color: var(--ink); text-transform: uppercase; }
+.fr-heading__marker { margin: var(--space-3) 0 0; color: var(--ink-muted); }
+
+/* ------------------------------------------------------------ Callout */
+.fr-callout {
+  border-left: var(--stroke-heavy) solid var(--accent);
+  background: var(--surface-raised);
+  padding: var(--space-4) var(--space-5);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.fr-callout__label { margin: 0 0 var(--space-2); }
+.fr-callout__body { margin: 0; color: var(--ink); }
+.fr-callout--accent { border-left-color: var(--accent); }
+.fr-callout--accent .fr-callout__label { color: var(--accent-text); }
+.fr-callout--success { border-left-color: var(--success); }
+.fr-callout--success .fr-callout__label { color: var(--success); }
+.fr-callout--warning { border-left-color: var(--warning); }
+.fr-callout--warning .fr-callout__label { color: var(--warning); }
+.fr-callout--danger { border-left-color: var(--danger); }
+.fr-callout--danger .fr-callout__label { color: var(--danger); }
+
+/* ---------------------------------------------------------------- Tag */
+.fr-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  border: var(--stroke-hair) solid var(--border-strong);
+  color: var(--ink-muted);
+}
+.fr-tag--accent { border-color: var(--accent); color: var(--accent-text); }
+
+/* --------------------------------------------------------- ContactRow */
+.fr-contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  text-decoration: none;
+  color: inherit;
+  padding: var(--space-2) 0;
+}
+.fr-contact:focus-visible { outline: var(--stroke-thin) solid var(--focus); outline-offset: 2px; }
+.fr-contact__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--stroke-frame) solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 16px;
+}
+.fr-contact__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fr-contact__label { color: var(--ink-faint); }
+.fr-contact__value { color: var(--ink); }
+.fr-contact:hover .fr-contact__value { color: var(--accent-text); }
